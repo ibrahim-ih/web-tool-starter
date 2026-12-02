@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "title": "Contador de caracteres grátis online",
+    "description": "Conte caracteres, palavras e linhas enquanto digita. Grátis, sem cadastro, e seu texto nunca sai do seu aparelho."
+  },
+  "a11y": {
+    "skipToContent": "Ir para o conteúdo"
+  },
+  "header": {
+    "home": "Início do {name}"
+  },
+  "language": {
+    "label": "Idioma: {language}. Mudar de idioma",
+    "suggestion": {
+      "showing": "Exibindo em {language}",
+      "switchBack": "Voltar para {language}",
+      "dismiss": "Fechar"
+    }
+  },
+  "theme": {
+    "toDark": "Mudar para o tema escuro",
+    "toLight": "Mudar para o tema claro"
+  },
+  "footer": {
+    "privacy": "Privacidade",
+    "terms": "Termos de uso",
+    "legal": "Aviso legal",
+    "legalNav": "Informações legais",
+    "tagline": "{name} · Uma pequena ferramenta privada que roda no seu navegador.",
+    "github": "Código-fonte"
+  },
+  "home": {
+    "hero": {
+      "title": "Conte caracteres, palavras e linhas",
+      "subtitle": "Digite ou cole seu texto: as contagens se atualizam enquanto você digita.",
+      "free": "Grátis · Sem cadastro · Seu texto fica no seu aparelho"
+    },
+    "how": {
+      "title": "Como funciona?",
+      "step1": "Digite ou cole seu texto na caixa.",
+      "step2": "Veja as contagens: caracteres, caracteres sem espaços, palavras e linhas.",
+      "step3": "Esvazie a caixa quando terminar. Nada é salvo nem enviado."
+    },
+    "faq": {
+      "title": "Perguntas frequentes",
+      "q1": "Meu texto é enviado para algum lugar?",
+      "a1": "Não. A contagem acontece no seu navegador, então seu texto nunca sai do seu aparelho.",
+      "q2": "Como os caracteres são contados?",
+      "a2": "Cada letra, número, espaço, sinal de pontuação e emoji conta como um caractere, mesmo que ocupe vários bytes.",
+      "q3": "É grátis?",
+      "a3": "Sim: grátis, sem cadastro, sem anúncios e sem limite."
+    }
+  },
+  "tool": {
+    "label": "Seu texto",
+    "placeholder": "Digite ou cole seu texto aqui…",
+    "local": "Roda no seu navegador: seu texto nunca é enviado.",
+    "clear": "Limpar",
+    "stats": {
+      "characters": "Caracteres",
+      "charactersNoSpaces": "Sem espaços",
+      "words": "Palavras",
+      "lines": "Linhas"
+    }
+  },
+  "cloud": {
+    "soon": "As funções de servidor chegam em breve. Tudo nesta página roda no seu aparelho.",
+    "run": "Verificar no servidor",
+    "running": "Verificando…",
+    "result": "Contagem do servidor: {count, plural, one {# caractere} other {# caracteres}}",
+    "error": "Não foi possível conectar ao servidor. Tente de novo mais tarde."
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "text": "Esta página não existe ou foi movida.",
+    "back": "Voltar ao início"
+  },
+  "legal": {
+    "pending": "a completar",
+    "processor": "Fornecedor",
+    "role": "Função",
+    "country": "País",
+    "roles": {
+      "webHost": "Hospedagem do site",
+      "apiHost": "Hospedagem do servidor de aplicação",
+      "cdn": "Rede, segurança e distribuição (CDN)",
+      "analytics": "Medição de audiência, sem cookies",
+      "errors": "Relatórios de erros"
+    },
+    "notice": {
+      "title": "Aviso legal",
+      "description": "Editor, hospedagem e contato do {name}, conforme exige a lei francesa.",
+      "intro": "A lei francesa exige este aviso. Ele está escrito em francês, o idioma da lei que segue."
+    }
+  }
+}

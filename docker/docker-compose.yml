@@ -1,0 +1,50 @@
+# Local stack: the API with Redis (BullMQ queue, shared quotas). From the repo root:
+#   docker compose -f docker/docker-compose.yml up --build
+# API on http://localhost:4000/v1. Images pinned by digest.
+name: web-tool
+
+services:
+  redis:
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    # Jobs and quotas only: nothing worth persisting to disk.
+    command: ['redis-server', '--save', '', '--appendonly', 'no']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/api.Dockerfile
+    image: web-tool-api:local
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      REDIS_URL: redis://redis:6379
+      # Local only. Production sets a real random secret (the API refuses "change-me").
+      SIGNING_SECRET: ${SIGNING_SECRET:-local-compose-secret-not-for-production}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      # The CI smoke test raises them (all its requests come from one IP).
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-60}
+      FREE_DAILY_QUOTA: ${FREE_DAILY_QUOTA:-20}
+    ports:
+      - '4000:4000'
+    # Read-only filesystem except the jobs folder and /tmp, no privileges.
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    volumes:
+      - jobs:/var/lib/web-tool/jobs
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    pids_limit: 256
+
+volumes:
+  jobs:

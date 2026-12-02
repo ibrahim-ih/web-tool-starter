@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "title": "Kostenloser Zeichenzähler online",
+    "description": "Zähle Zeichen, Wörter und Zeilen beim Tippen. Kostenlos, ohne Anmeldung, und dein Text verlässt nie dein Gerät."
+  },
+  "a11y": {
+    "skipToContent": "Zum Inhalt springen"
+  },
+  "header": {
+    "home": "{name} Startseite"
+  },
+  "language": {
+    "label": "Sprache: {language}. Sprache ändern",
+    "suggestion": {
+      "showing": "Angezeigt auf {language}",
+      "switchBack": "Zurück zu {language}",
+      "dismiss": "Schließen"
+    }
+  },
+  "theme": {
+    "toDark": "Zum dunklen Design wechseln",
+    "toLight": "Zum hellen Design wechseln"
+  },
+  "footer": {
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "legal": "Impressum",
+    "legalNav": "Rechtliches",
+    "tagline": "{name} · Ein kleines, privates Tool, das in deinem Browser läuft.",
+    "github": "Quellcode"
+  },
+  "home": {
+    "hero": {
+      "title": "Zeichen, Wörter und Zeilen zählen",
+      "subtitle": "Tippe oder füge deinen Text ein: Die Zähler aktualisieren sich beim Tippen.",
+      "free": "Kostenlos · Ohne Anmeldung · Dein Text bleibt auf deinem Gerät"
+    },
+    "how": {
+      "title": "Wie funktioniert es?",
+      "step1": "Tippe oder füge deinen Text in das Feld ein.",
+      "step2": "Lies die Zähler ab: Zeichen, Zeichen ohne Leerzeichen, Wörter und Zeilen.",
+      "step3": "Leere das Feld, wenn du fertig bist. Nichts wird gespeichert oder gesendet."
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "q1": "Wird mein Text irgendwohin gesendet?",
+      "a1": "Nein. Gezählt wird in deinem Browser, dein Text verlässt also nie dein Gerät.",
+      "q2": "Wie werden Zeichen gezählt?",
+      "a2": "Jeder Buchstabe, jede Ziffer, jedes Leer- und Satzzeichen und jedes Emoji zählt als ein Zeichen, auch wenn es mehrere Bytes belegt.",
+      "q3": "Ist es kostenlos?",
+      "a3": "Ja: kostenlos, ohne Anmeldung, ohne Werbung und ohne Limit."
+    }
+  },
+  "tool": {
+    "label": "Dein Text",
+    "placeholder": "Tippe oder füge deinen Text hier ein…",
+    "local": "Läuft in deinem Browser: Dein Text wird nie gesendet.",
+    "clear": "Leeren",
+    "stats": {
+      "characters": "Zeichen",
+      "charactersNoSpaces": "Ohne Leerzeichen",
+      "words": "Wörter",
+      "lines": "Zeilen"
+    }
+  },
+  "cloud": {
+    "soon": "Serverfunktionen folgen bald. Alles auf dieser Seite läuft auf deinem Gerät.",
+    "run": "Auf dem Server prüfen",
+    "running": "Wird geprüft…",
+    "result": "Zählung des Servers: {count, plural, one {# Zeichen} other {# Zeichen}}",
+    "error": "Der Server ist nicht erreichbar. Versuch es später noch einmal."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Diese Seite existiert nicht oder wurde verschoben.",
+    "back": "Zurück zur Startseite"
+  },
+  "legal": {
+    "pending": "noch offen",
+    "processor": "Anbieter",
+    "role": "Aufgabe",
+    "country": "Land",
+    "roles": {
+      "webHost": "Hosting der Website",
+      "apiHost": "Hosting des Anwendungsservers",
+      "cdn": "Netzwerk, Sicherheit und Auslieferung (CDN)",
+      "analytics": "Reichweitenmessung, ohne Cookies",
+      "errors": "Fehlerberichte"
+    },
+    "notice": {
+      "title": "Impressum",
+      "description": "Herausgeber, Hosting und Kontakt von {name}, wie es das französische Recht verlangt.",
+      "intro": "Das französische Recht schreibt diese Angaben vor. Sie sind auf Französisch verfasst, in der Sprache des Gesetzes, dem sie folgen."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+[
+  { "name": "type:feature", "color": "6D28D9", "description": "New feature or task" },
+  { "name": "type:bug", "color": "DC2626", "description": "Something is broken" },
+  { "name": "type:chore", "color": "71717A", "description": "Tooling, dependencies, maintenance" },
+  { "name": "type:docs", "color": "0EA5E9", "description": "Documentation only" },
+  { "name": "area:web", "color": "A855F7", "description": "Next.js app" },
+  { "name": "area:api", "color": "14B8A6", "description": "Fastify API" },
+  {
+    "name": "area:tool",
+    "color": "F97316",
+    "description": "The tool itself (local or server work)"
+  },
+  { "name": "area:seo", "color": "22C55E", "description": "SEO, GEO, content pages" },
+  { "name": "area:ui", "color": "EC4899", "description": "Design, components, accessibility" },
+  { "name": "priority:high", "color": "B91C1C", "description": "" },
+  { "name": "priority:medium", "color": "F59E0B", "description": "" },
+  { "name": "priority:low", "color": "A1A1AA", "description": "" },
+  { "name": "good first issue", "color": "7057FF", "description": "Good for newcomers" }
+]

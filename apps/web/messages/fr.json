@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "title": "Compteur de caractères gratuit en ligne",
+    "description": "Comptez les caractères, les mots et les lignes pendant la saisie. Gratuit, sans inscription, et votre texte ne quitte jamais votre appareil."
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu"
+  },
+  "header": {
+    "home": "Accueil de {name}"
+  },
+  "language": {
+    "label": "Langue : {language}. Changer de langue",
+    "suggestion": {
+      "showing": "Affiché en {language}",
+      "switchBack": "Revenir en {language}",
+      "dismiss": "Fermer"
+    }
+  },
+  "theme": {
+    "toDark": "Passer au thème sombre",
+    "toLight": "Passer au thème clair"
+  },
+  "footer": {
+    "privacy": "Confidentialité",
+    "terms": "Conditions d’utilisation",
+    "legal": "Mentions légales",
+    "legalNav": "Informations légales",
+    "tagline": "{name} · Un petit outil privé qui fonctionne dans votre navigateur.",
+    "github": "Code source"
+  },
+  "home": {
+    "hero": {
+      "title": "Comptez les caractères, les mots et les lignes",
+      "subtitle": "Tapez ou collez votre texte : les compteurs se mettent à jour pendant la saisie.",
+      "free": "Gratuit · Sans inscription · Votre texte reste sur votre appareil"
+    },
+    "how": {
+      "title": "Comment ça marche ?",
+      "step1": "Tapez ou collez votre texte dans la zone.",
+      "step2": "Lisez les compteurs : caractères, caractères sans espaces, mots et lignes.",
+      "step3": "Videz la zone quand vous avez terminé. Rien n’est enregistré ni envoyé."
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "q1": "Mon texte est-il envoyé quelque part ?",
+      "a1": "Non. Le comptage se fait dans votre navigateur : votre texte ne quitte jamais votre appareil.",
+      "q2": "Comment les caractères sont-ils comptés ?",
+      "a2": "Chaque lettre, chiffre, espace, signe de ponctuation et emoji compte pour un caractère, même s’il occupe plusieurs octets.",
+      "q3": "Est-ce gratuit ?",
+      "a3": "Oui : gratuit, sans inscription, sans publicité et sans limite."
+    }
+  },
+  "tool": {
+    "label": "Votre texte",
+    "placeholder": "Tapez ou collez votre texte ici…",
+    "local": "Fonctionne dans votre navigateur : votre texte n’est jamais envoyé.",
+    "clear": "Effacer",
+    "stats": {
+      "characters": "Caractères",
+      "charactersNoSpaces": "Sans espaces",
+      "words": "Mots",
+      "lines": "Lignes"
+    }
+  },
+  "cloud": {
+    "soon": "Les fonctions serveur arrivent bientôt. Tout ce qui se trouve sur cette page fonctionne sur votre appareil.",
+    "run": "Vérifier sur le serveur",
+    "running": "Vérification…",
+    "result": "Décompte du serveur : {count, plural, one {# caractère} other {# caractères}}",
+    "error": "Le serveur est injoignable. Réessayez plus tard."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n'existe pas ou a été déplacée.",
+    "back": "Retour à l’accueil"
+  },
+  "legal": {
+    "pending": "à compléter",
+    "processor": "Prestataire",
+    "role": "Rôle",
+    "country": "Pays",
+    "roles": {
+      "webHost": "Hébergement du site",
+      "apiHost": "Hébergement du serveur applicatif",
+      "cdn": "Réseau, sécurité et diffusion (CDN)",
+      "analytics": "Mesure d’audience, sans cookies",
+      "errors": "Rapports d’erreurs"
+    },
+    "notice": {
+      "title": "Mentions légales",
+      "description": "Éditeur, hébergeur et contact de {name}, conformément à la loi française.",
+      "intro": "Ces mentions sont exigées par la loi française."
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "title": "Contador de caracteres gratis en línea",
+    "description": "Cuenta caracteres, palabras y líneas mientras escribes. Gratis, sin registro, y tu texto nunca sale de tu dispositivo."
+  },
+  "a11y": {
+    "skipToContent": "Ir al contenido"
+  },
+  "header": {
+    "home": "Inicio de {name}"
+  },
+  "language": {
+    "label": "Idioma: {language}. Cambiar idioma",
+    "suggestion": {
+      "showing": "Mostrando en {language}",
+      "switchBack": "Volver a {language}",
+      "dismiss": "Cerrar"
+    }
+  },
+  "theme": {
+    "toDark": "Cambiar al tema oscuro",
+    "toLight": "Cambiar al tema claro"
+  },
+  "footer": {
+    "privacy": "Privacidad",
+    "terms": "Condiciones de uso",
+    "legal": "Aviso legal",
+    "legalNav": "Información legal",
+    "tagline": "{name} · Una pequeña herramienta privada que funciona en tu navegador.",
+    "github": "Código fuente"
+  },
+  "home": {
+    "hero": {
+      "title": "Cuenta caracteres, palabras y líneas",
+      "subtitle": "Escribe o pega tu texto: los contadores se actualizan mientras escribes.",
+      "free": "Gratis · Sin registro · Tu texto se queda en tu dispositivo"
+    },
+    "how": {
+      "title": "¿Cómo funciona?",
+      "step1": "Escribe o pega tu texto en el cuadro.",
+      "step2": "Lee los contadores: caracteres, caracteres sin espacios, palabras y líneas.",
+      "step3": "Vacía el cuadro cuando termines. No se guarda ni se envía nada."
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "q1": "¿Se envía mi texto a algún sitio?",
+      "a1": "No. El recuento se hace en tu navegador, así que tu texto nunca sale de tu dispositivo.",
+      "q2": "¿Cómo se cuentan los caracteres?",
+      "a2": "Cada letra, número, espacio, signo de puntuación y emoji cuenta como un carácter, aunque ocupe varios bytes.",
+      "q3": "¿Es gratis?",
+      "a3": "Sí: gratis, sin registro, sin anuncios y sin límites."
+    }
+  },
+  "tool": {
+    "label": "Tu texto",
+    "placeholder": "Escribe o pega tu texto aquí…",
+    "local": "Funciona en tu navegador: tu texto nunca se envía.",
+    "clear": "Borrar",
+    "stats": {
+      "characters": "Caracteres",
+      "charactersNoSpaces": "Sin espacios",
+      "words": "Palabras",
+      "lines": "Líneas"
+    }
+  },
+  "cloud": {
+    "soon": "Las funciones de servidor llegarán pronto. Todo lo que hay en esta página funciona en tu dispositivo.",
+    "run": "Comprobar en el servidor",
+    "running": "Comprobando…",
+    "result": "Recuento del servidor: {count, plural, one {# carácter} other {# caracteres}}",
+    "error": "No se pudo conectar con el servidor. Inténtalo más tarde."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "Esta página no existe o se ha movido.",
+    "back": "Volver al inicio"
+  },
+  "legal": {
+    "pending": "por completar",
+    "processor": "Proveedor",
+    "role": "Función",
+    "country": "País",
+    "roles": {
+      "webHost": "Alojamiento del sitio",
+      "apiHost": "Alojamiento del servidor de aplicación",
+      "cdn": "Red, seguridad y distribución (CDN)",
+      "analytics": "Medición de audiencia, sin cookies",
+      "errors": "Informes de errores"
+    },
+    "notice": {
+      "title": "Aviso legal",
+      "description": "Editor, alojamiento y contacto de {name}, según exige la ley francesa.",
+      "intro": "La ley francesa exige este aviso. Está redactado en francés, el idioma de la ley que aplica."
+    }
+  }
+}

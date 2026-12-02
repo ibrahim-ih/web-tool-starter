@@ -1,0 +1,207 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main, 'release/**']
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [develop, main, 'release/**']
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      # The API integration tests also run against BullMQ on a real Redis (REDIS_URL_TEST).
+      redis:
+        image: redis:7.4-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: PR title follows Conventional Commits
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | pnpm exec commitlint
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Format
+        run: pnpm format:check
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Translations
+        run: pnpm i18n:check
+
+      - name: Unit and integration tests (with coverage thresholds)
+        run: pnpm test:coverage
+        env:
+          REDIS_URL_TEST: redis://localhost:6379
+
+      - name: Build
+        run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+
+      - name: JS budget (landing page)
+        run: pnpm js-budget
+
+      - name: Install Playwright browser
+        run: pnpm --filter @starter/web exec playwright install --with-deps chromium
+
+      - name: E2E tests
+        run: pnpm test:e2e
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: playwright-report
+          path: apps/web/test-results/
+          retention-days: 7
+
+  # The cloud flag stays tested while it ships off (lib/flags.ts): the e2e suite again, on a
+  # build with NEXT_PUBLIC_CLOUD_ENABLED=true. In parallel with `ci`.
+  e2e-cloud:
+    name: e2e (cloud on)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_CLOUD_ENABLED: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build (cloud path on)
+        run: pnpm build
+
+      - name: Install Playwright browser
+        run: pnpm --filter @starter/web exec playwright install --with-deps chromium
+
+      - name: E2E tests
+        run: pnpm test:e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: playwright-report-cloud
+          path: apps/web/test-results/
+          retention-days: 7
+
+  # Lighthouse on a production-like build: SEO must score 100. In parallel with `ci`,
+  # because it needs its own build (the `ci` build is noindex, like staging).
+  lighthouse:
+    name: lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build (production settings)
+        run: pnpm --filter @starter/web build
+        env:
+          NEXT_PUBLIC_ENV: production
+          NEXT_TELEMETRY_DISABLED: '1'
+
+      - name: Install Playwright browser
+        run: pnpm --filter @starter/web exec playwright install --with-deps chromium
+
+      - name: Lighthouse
+        run: pnpm --filter @starter/web lighthouse
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: lighthouse-reports
+          path: apps/web/.lighthouseci/
+          retention-days: 7
+
+  # API image, in parallel with `ci`.
+  docker:
+    name: docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+
+      - name: Build the API image (layer cache in GitHub Actions)
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        with:
+          context: .
+          file: docker/api.Dockerfile
+          tags: web-tool-api:local
+          load: true
+          cache-from: type=gha,scope=api-image
+          cache-to: type=gha,mode=max,scope=api-image
+
+      - name: Start api + redis
+        run: docker compose -f docker/docker-compose.yml up -d --no-build --wait --wait-timeout 120
+        env:
+          # Every smoke-test request comes from one IP: raise the per-IP limits (not removed).
+          RATE_LIMIT_PER_MINUTE: '1000'
+          FREE_DAILY_QUOTA: '1000'
+
+      - name: Smoke tests (job flow, hardening)
+        run: docker/smoke-test.sh http://localhost:4000
+
+      - name: API logs
+        if: failure()
+        run: docker compose -f docker/docker-compose.yml logs api
+
+      - name: Stop
+        if: always()
+        run: docker compose -f docker/docker-compose.yml down -v

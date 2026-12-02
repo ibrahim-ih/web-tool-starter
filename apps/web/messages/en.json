@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "title": "Free online character counter",
+    "description": "Count characters, words and lines as you type. Free, no sign-up, and your text never leaves your device."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
+  },
+  "header": {
+    "home": "{name} home"
+  },
+  "language": {
+    "label": "Language: {language}. Change language",
+    "suggestion": {
+      "showing": "Showing in {language}",
+      "switchBack": "Switch back to {language}",
+      "dismiss": "Close"
+    }
+  },
+  "theme": {
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "legal": "Legal notice",
+    "legalNav": "Legal",
+    "tagline": "{name} · A small, private tool that runs in your browser.",
+    "github": "Source code"
+  },
+  "home": {
+    "hero": {
+      "title": "Count characters, words and lines",
+      "subtitle": "Type or paste your text: the counts update as you type.",
+      "free": "Free · No sign-up · Your text stays on your device"
+    },
+    "how": {
+      "title": "How does it work?",
+      "step1": "Type or paste your text in the box.",
+      "step2": "Read the counts: characters, characters without spaces, words and lines.",
+      "step3": "Clear the box when you are done. Nothing is saved or sent."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "Is my text sent anywhere?",
+      "a1": "No. The counting runs in your browser, so your text never leaves your device.",
+      "q2": "How are characters counted?",
+      "a2": "Each letter, digit, space, punctuation mark and emoji counts as one character, even when it takes several bytes.",
+      "q3": "Is it free?",
+      "a3": "Yes: free, with no sign-up, no ads and no limit."
+    }
+  },
+  "tool": {
+    "label": "Your text",
+    "placeholder": "Type or paste your text here…",
+    "local": "Runs in your browser: your text is never sent.",
+    "clear": "Clear",
+    "stats": {
+      "characters": "Characters",
+      "charactersNoSpaces": "Without spaces",
+      "words": "Words",
+      "lines": "Lines"
+    }
+  },
+  "cloud": {
+    "soon": "Server features are coming soon. Everything on this page runs on your device.",
+    "run": "Check on the server",
+    "running": "Checking…",
+    "result": "Server count: {count, plural, one {# character} other {# characters}}",
+    "error": "The server could not be reached. Try again later."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist or has moved.",
+    "back": "Back to the home page"
+  },
+  "legal": {
+    "pending": "to be completed",
+    "processor": "Provider",
+    "role": "Role",
+    "country": "Country",
+    "roles": {
+      "webHost": "Website hosting",
+      "apiHost": "Application server hosting",
+      "cdn": "Network, security and delivery (CDN)",
+      "analytics": "Audience measurement, without cookies",
+      "errors": "Error reports"
+    },
+    "notice": {
+      "title": "Legal notice",
+      "description": "Publisher, host and contact details of {name}, as required by French law.",
+      "intro": "French law requires this notice. It is written in French, the language of the law it follows."
+    }
+  }
+}

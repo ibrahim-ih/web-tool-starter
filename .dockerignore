@@ -1,0 +1,20 @@
+# Only what the API image needs is copied explicitly; keep the build context small and secret-free.
+**/node_modules
+**/.next
+**/dist
+**/test-results
+**/coverage
+**/*.log
+.git
+.github
+.husky
+.env
+.env.*
+!.env.example
+apps/web/**
+!apps/web/package.json
+# Root notes and hidden folders (local tools, editors) never belong in an image.
+*.md
+.*
+!.npmrc
+!.env.example
